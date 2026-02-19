@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+model User {
+  id            String   @id @default(cuid())
+  phone         String   @unique
+  role          Role     @default(CITOYEN)
+  neighborhood  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  reports       Report[]
+}
+
+model Report {
+  id          String   @id @default(cuid())
+  type        String
+  description String?
+  latitude    Float
+  longitude   Float
+  status      Status   @default(PENDING)
+  authorId    String
+  author      User     @relation(fields: [authorId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum Role {
+  CITOYEN
+  AGENT_HYSACAM
+  AUTORITE_MUNICIPALE
+}
+
+enum Status {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+}

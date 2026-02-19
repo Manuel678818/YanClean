@@ -1,0 +1,14 @@
+{
+  "name": "cleancity-cm",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run --workspace=@cleancity/mobile",
+    "web": "npm run --workspace=@cleancity/web",
+    "api": "npm run --workspace=@cleancity/api"
+  }
+}

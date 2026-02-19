@@ -1,0 +1,10 @@
+{
+  "name": "@cleancity/types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for CleanCity CM",
+  "main": "index.ts",
+  "types": "index.ts",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
